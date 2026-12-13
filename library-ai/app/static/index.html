@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 사서</title>
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --text:#1d2433; --muted:#6b7280; --accent:#3b5bdb; --me:#e7ecff; --line:#e5e7eb; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#14161b; --card:#1d2027; --text:#e8eaf0; --muted:#9aa0ab; --accent:#7c94ff; --me:#28305a; --line:#2c3039; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 16px; min-height: 100dvh; display:flex; flex-direction:column; gap:12px; }
+  header h1 { font-size: 20px; margin: 8px 0 2px; }
+  header p { margin:0; color:var(--muted); font-size: 13px; }
+  #log { flex:1; display:flex; flex-direction:column; gap:10px; }
+  .msg { padding:10px 14px; border-radius:14px; max-width: 85%; white-space: pre-wrap; line-height:1.5; background:var(--card); border:1px solid var(--line); }
+  .me { align-self:flex-end; background:var(--me); border-color:transparent; }
+  .steps { font-size:12px; color:var(--muted); margin-top:6px; }
+  .approve { margin-top:8px; display:flex; gap:8px; }
+  button { font: inherit; border-radius:10px; border:1px solid var(--line); padding:8px 14px; background:var(--card); color:var(--text); cursor:pointer; }
+  button.primary { background:var(--accent); color:#fff; border-color:transparent; }
+  form { display:flex; gap:8px; position:sticky; bottom:0; background:var(--bg); padding:8px 0; }
+  input { flex:1; font:inherit; padding:10px 12px; border-radius:10px; border:1px solid var(--line); background:var(--card); color:var(--text); }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; }
+  .chips button { font-size:13px; padding:6px 10px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>📚 AI 사서</h1>
+    <p id="status">상태 확인 중…</p>
+  </header>
+  <div class="chips">
+    <button data-q="우주가 나오는 SF 소설 있어요?">우주 SF 찾기</button>
+    <button data-q="'신경망 첫걸음'이랑 비슷한 책 있어요?">비슷한 책</button>
+    <button data-q="책 연장은 몇 번 할 수 있어요?">대출 규칙</button>
+    <button data-q="도서관에 지금 무슨 책 있어요?">보유 도서</button>
+    <button data-q="'추천 시스템의 비밀' 정분석 책을 등록해 주세요">책 등록</button>
+  </div>
+  <div id="log"></div>
+  <form id="form">
+    <input id="input" placeholder="무엇이든 물어보세요" autocomplete="off" maxlength="1000">
+    <button class="primary">보내기</button>
+  </form>
+</main>
+<script>
+  let sessionId = null;
+  const log = document.getElementById("log");
+  const input = document.getElementById("input");
+
+  function bubble(text, mine) {
+    const div = document.createElement("div");
+    div.className = "msg" + (mine ? " me" : "");
+    div.textContent = text;
+    log.appendChild(div);
+    div.scrollIntoView({ behavior: "smooth" });
+    return div;
+  }
+
+  function render(reply) {
+    sessionId = reply.session_id;
+    const div = bubble(reply.answer ?? "이 작업을 해도 될까요?", false);
+    if (reply.steps?.length) {
+      const s = document.createElement("div");
+      s.className = "steps";
+      s.textContent = reply.steps.join("\n");
+      div.appendChild(s);
+    }
+    if (reply.pending) {
+      const box = document.createElement("div");
+      box.className = "approve";
+      box.innerHTML = `<span>📝 ${reply.pending.tool} ${JSON.stringify(reply.pending.input)}</span>`;
+      for (const [label, ok] of [["승인", true], ["거절", false]]) {
+        const b = document.createElement("button");
+        b.textContent = label;
+        if (ok) b.className = "primary";
+        b.onclick = () => { box.remove(); send("/api/chat/confirm", { session_id: sessionId, approve: ok }); };
+        box.appendChild(b);
+      }
+      div.appendChild(box);
+    }
+  }
+
+  async function send(url, body) {
+    const wait = bubble("생각 중…", false);
+    try {
+      const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+      if (!res.ok) throw new Error(`서버 오류 ${res.status}`);
+      wait.remove();
+      render(await res.json());
+    } catch (e) {
+      wait.textContent = "⚠️ " + e.message;
+    }
+  }
+
+  function ask(text) {
+    if (!text.trim()) return;
+    bubble(text, true);
+    send("/api/chat", { message: text, session_id: sessionId });
+  }
+
+  document.getElementById("form").onsubmit = (e) => { e.preventDefault(); ask(input.value); input.value = ""; };
+  document.querySelectorAll("[data-q]").forEach((b) => (b.onclick = () => ask(b.dataset.q)));
+  fetch("/api/health").then((r) => r.json()).then((h) => {
+    document.getElementById("status").textContent = `AI: ${h.llm} · 책 저장소: ${h.book_store}`;
+  });
+</script>
+</body>
+</html>

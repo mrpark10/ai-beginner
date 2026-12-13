@@ -1,0 +1,40 @@
+[project]
+name = "ai-beginner"
+version = "1.0.0"
+description = "AI 입문 — 파이썬 · 머신러닝 · 딥러닝 · LLM(Claude API)"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy",
+    "pandas",
+    "matplotlib",
+    "scikit-learn",
+    "torch",
+    "anthropic",
+    "pydantic",
+    "fastapi>=0.168.0",
+    "uvicorn>=0.56.0",
+    "httpx>=0.29.0",
+]
+
+[dependency-groups]
+dev = ["pytest", "ruff"]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501", "E731", "B905"]
+
+[tool.ruff.lint.per-file-ignores]
+# 예제는 'sys.path 설정 → import' 순서라서 import 가 맨 위에 오지 않아도 괜찮아요
+"examples/**" = ["E402"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["common", "llm", "library_tools"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "library-ai/tests"]
