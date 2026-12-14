@@ -9,6 +9,8 @@
 
 💻 예제: `examples/part1_python/ch04_numpy.py`
 
+🧮 수학 준비물: [M3 행렬](M3-행렬.md) — `@` 와 shape 를 더 깊게 (이 장을 먼저 보고 M 트랙으로 가도 좋아요)
+
 ---
 
 ## 1. 왜 NumPy?

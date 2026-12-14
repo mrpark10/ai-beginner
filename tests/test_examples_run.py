@@ -8,7 +8,9 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
-SCRIPTS = sorted((ROOT / "examples").glob("part*/ch*.py"))
+SCRIPTS = sorted((ROOT / "examples").glob("part0_math/m*.py")) + sorted(
+    (ROOT / "examples").glob("part*/ch*.py")
+)
 
 
 @pytest.mark.parametrize("script", SCRIPTS, ids=lambda p: p.name)

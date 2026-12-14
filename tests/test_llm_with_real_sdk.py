@@ -139,3 +139,17 @@ def test_refusal_is_handled(make_client):
 
     client, _ = make_client([message([], "refusal")])
     assert ch17.safe_ask(client, "...") == "이 요청에는 답할 수 없어요."
+
+
+def test_ax_classify_sends_schema_and_system(make_client):
+    import ch24_ax_pipeline as ch24
+
+    payload = '{"category": "시설", "urgent": true, "summary": "콘센트 탄 냄새", "confident": true}'
+    client, stub = make_client([message([text(payload)])])
+    result = ch24.classify(client, "콘센트에서 탄 냄새가 나요")
+    assert result.category == "시설" and result.urgent is True
+    body = stub.requests[0]["body"]
+    assert "건의함" in body["system"]
+    schema = body["output_config"]["format"]["schema"]
+    assert set(schema["properties"]) == {"category", "urgent", "summary", "confident"}
+    assert schema["properties"]["category"]["enum"] == ["시설", "도서요청", "운영", "칭찬", "기타"]

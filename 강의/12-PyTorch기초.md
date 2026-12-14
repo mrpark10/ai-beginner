@@ -9,6 +9,8 @@
 
 💻 예제: `examples/part3_dl/ch12_pytorch_basics.py`
 
+🧮 수학 준비물: [M4 연쇄법칙과 autograd 검산](M4-미분.md) · [M3 nn.Linear 의 정체](M3-행렬.md)
+
 ---
 
 ## 1. 왜 PyTorch?

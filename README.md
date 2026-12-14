@@ -32,10 +32,12 @@ uv run examples/part1_python/ch04_numpy.py
 | 부 | 장 | 예제 |
 |---|---|---|
 | — | 01 AI 란 무엇인가 · 02 개발 환경 | — |
+| **🧮 수학 트랙** | M0 지도·기호 · M1 함수 · M2 벡터 · M3 행렬 · M4 미분 · M5 확률 · M6 통계·정보 | `examples/part0_math/` |
 | **1부 파이썬과 데이터** | 03 파이썬 · 04 NumPy · 05 Pandas · 06 시각화 | `examples/part1_python/` |
 | **2부 머신러닝** | 07 ML 흐름 · 08 회귀 · 09 분류 · 10 모델 개선 | `examples/part2_ml/` |
 | **3부 딥러닝** | 11 신경망 원리 · 12 PyTorch · 13 CNN · 14 텍스트·임베딩 | `examples/part3_dl/` |
 | **4부 LLM 활용** | 15 LLM 원리 · 16 프롬프트 · 17 Claude API · 18 도구 사용 · 19 RAG · 20 에이전트 · 21 AI 서비스 · 22 윤리·안전·비용 | `examples/part4_llm/` |
+| **5부 AX · Claude 활용** | 23 AX 란 무엇인가 · 24 업무 자동화 파이프라인 · 25 Claude 제품 · Claude Code · 26 Claude 스킬 | `examples/part5_ax/`, `.claude/skills/` |
 | 부록 | 97 한 장 요약 · 98 용어 사전 · **99 종합실습 (AI 사서)** | `library-ai/` |
 
 각 장은 **🎯 목표 → 설명(비유·표·그림·코드) → 😱 자주 하는 실수 → ✏️ 연습문제(정답 접기) → ✅ 정리** 순서예요.
@@ -46,17 +48,23 @@ uv run examples/part1_python/ch04_numpy.py
 
 ```
 ai-beginner/
-├── 강의/                    00 ~ 22 · 97 · 98 · 99
+├── 강의/                    00 ~ 26 · M0 ~ M6(수학) · 97 · 98 · 99
 ├── data/
+│   ├── ax_tasks.csv         도서부 업무 10개 (23장 AX 판정)
+│   ├── suggestions.csv      건의함 쪽지 30개 + 정답 (24장)
 │   ├── books.csv            책 30권 (제목·저자·장르·쪽수·평점·소개) — 가상의 책
 │   ├── loans.csv            대출 기록 600건 (규칙이 숨어 있는 가짜 데이터)
 │   └── library_guide.md     도서관 이용 안내 (RAG 문서)
 ├── examples/
 │   ├── common.py            경로 · 한글 폰트 도우미
+│   ├── part0_math/          m1 ~ m6 (수학을 코드로)
 │   ├── part1_python/        ch03 ~ ch06
 │   ├── part2_ml/            ch07 ~ ch10
 │   ├── part3_dl/            ch11 ~ ch14
-│   └── part4_llm/           ch15 ~ ch20 + llm.py(진짜/가짜 Claude) + library_tools.py
+│   ├── part4_llm/           ch15 ~ ch20 + llm.py(진짜/가짜 Claude) + library_tools.py
+│   └── part5_ax/            ch23 AX 계획 · ch24 자동화 파이프라인 · ch25 훅 · ch26 스킬 검사
+├── .claude/skills/          이 저장소용 Claude 스킬 (ai-quiz · loan-report) — 26장
+├── CLAUDE.md                Claude Code 가 읽는 프로젝트 안내 — 25장
 ├── library-ai/              99장 AI 사서 (FastAPI + 채팅 화면)
 ├── tests/                   예제 실행 · 진짜 SDK + 가짜 Claude 서버 · RAG 품질
 ├── docs/images/             강의에 쓰는 그래프
@@ -67,7 +75,7 @@ ai-beginner/
 ## 🧪 테스트
 
 ```bash
-uv run pytest          # 44개: 모든 예제 실행 + Claude API 요청 모양 + RAG 적중률 + AI 사서 API
+uv run pytest          # 모든 예제 실행 + Claude API 요청 모양 + RAG 적중률 + AI 사서 API + 훅·스킬 검사
 uv run ruff check .    # 코드 검사
 ```
 
