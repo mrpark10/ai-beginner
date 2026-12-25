@@ -32,6 +32,8 @@ ignore = ["E501", "E731", "B905"]
 [tool.ruff.lint.per-file-ignores]
 # 예제는 'sys.path 설정 → import' 순서라서 import 가 맨 위에 오지 않아도 괜찮아요
 "examples/**" = ["E402"]
+# 빈 과제 파일은 풀기 전까지 import 만 있고 안 쓰여요
+"homework/*.py" = ["F401"]
 
 [tool.ruff.lint.isort]
 known-first-party = ["common", "llm", "library_tools"]

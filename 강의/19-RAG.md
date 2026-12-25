@@ -189,6 +189,8 @@ def retrieval_hit_rate(retriever, k=3):
 
 ## ✏️ 연습문제
 
+> 📝 **직접 풀고 자동 채점까지:** 빈 과제 파일 [`homework/hw19_rag.py`](../homework/hw19_rag.py) → `uv run pytest homework -k hw19` ([과제 하는 법](../과제하는법.md))
+
 **1.** `EVAL` 에 질문 3개를 더 추가하세요 (안내문에 답이 있는 것). 적중률이 떨어지는 질문이 있다면 왜일까요?
 
 <details>

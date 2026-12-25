@@ -66,6 +66,7 @@ ai-beginner/
 ├── .claude/skills/          이 저장소용 Claude 스킬 (ai-quiz · loan-report) — 26장
 ├── CLAUDE.md                Claude Code 가 읽는 프로젝트 안내 — 25장
 ├── library-ai/              99장 AI 사서 (FastAPI + 채팅 화면)
+├── homework/                📝 빈 과제 파일 9개 + grade/ 채점기 — 과제하는법.md
 ├── tests/                   예제 실행 · 진짜 SDK + 가짜 Claude 서버 · RAG 품질
 ├── docs/images/             강의에 쓰는 그래프
 ├── scripts/                 setup-macos.sh · make_loans.py
@@ -78,6 +79,13 @@ ai-beginner/
 uv run pytest          # 모든 예제 실행 + Claude API 요청 모양 + RAG 적중률 + AI 사서 API + 훅·스킬 검사
 uv run ruff check .    # 코드 검사
 ```
+
+### 📝 과제 + 자동 채점
+강의 연습문제를 직접 코드로 푸는 **빈 과제 파일 9개** (수학 · 파이썬 · NumPy · Pandas · 머신러닝 · 신경망 · PyTorch · 도구 사용 · RAG).
+```bash
+uv run pytest homework -k hw04   # 과제 4 만 채점 (평소 uv run pytest 에는 안 섞여요)
+```
+→ **[과제 하는 법](과제하는법.md)**
 
 ## 🔌 AI 사서 + 스프링 서버
 

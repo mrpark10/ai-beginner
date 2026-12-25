@@ -205,6 +205,8 @@ loaded.eval()
 
 ## ✏️ 연습문제
 
+> 📝 **직접 풀고 자동 채점까지:** 빈 과제 파일 [`homework/hw12_torch.py`](../homework/hw12_torch.py) → `uv run pytest homework -k hw12` ([과제 하는 법](../과제하는법.md))
+
 **1.** `x = torch.tensor(2.0, requires_grad=True)` 에서 `y = 3 * x ** 3` 의 기울기는?
 
 <details>

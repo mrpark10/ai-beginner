@@ -189,6 +189,8 @@ X = books[["pages", "rating"]].to_numpy()  # scikit-learn 에 넣을 2차원 배
 
 ## ✏️ 연습문제
 
+> 📝 **직접 풀고 자동 채점까지:** 빈 과제 파일 [`homework/hw05_pandas.py`](../homework/hw05_pandas.py) → `uv run pytest homework -k hw05` ([과제 하는 법](../과제하는법.md))
+
 **1.** 2020년 이후에 나온 책 중 평점이 4.5 이상인 책의 제목과 연도를, 연도 순으로.
 
 <details>

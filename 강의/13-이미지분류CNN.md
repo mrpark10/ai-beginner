@@ -209,6 +209,8 @@ epoch 15 | 평균 loss 0.1962 | 시험 정확도 0.964
 
 ## ✏️ 연습문제
 
+> 📝 **직접 풀고 자동 채점까지:** 빈 과제 파일 [`homework/hw12_torch.py`](../homework/hw12_torch.py) → `uv run pytest homework -k hw12` ([과제 하는 법](../과제하는법.md))
+
 **1.** `(16, 4, 4)` 를 Flatten 하면 몇 개? 두 번째 Conv 의 출력 채널을 64 로 바꾸면 Linear 의 입력 크기는?
 
 <details>
